@@ -30,7 +30,7 @@ cmdenv() {
 
   local userInput
   local envCmd=${1?Error: requires cmd to use for environment}
-  if declare -f __load_completion &>/dev/null; then __load_completion $envCmd 2>/dev/null; fi # load completion for cmd
+  if declare -F __load_completion &>/dev/null; then __load_completion $envCmd 2>/dev/null; fi # load completion for cmd
   local envCmdCompletion=$(complete -p $envCmd 2>/dev/null | sed -n 's/complete.* -F \([^ ]\+\) '"$envCmd"'/\1/p') # currently only completes from functions
   local hostfile=/tmp/.${envCmd}envcompletion
 
